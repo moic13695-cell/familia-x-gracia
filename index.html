@@ -1,0 +1,926 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0E3C51">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<title>Familia X Gracia</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--noche:#0B2233;--pet:#0E3C51;--pet2:#164E69;--ambar:#E2A33B;--ambar2:#F6D58E;--crema:#F7F0E2;--card:#FFFCF5;--linea:#E6DAC3;--txt:#10242F;--sub:#5B6B73;--mal:#B4452F}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html{font-size:17px}
+body{margin:0;background:var(--crema);color:var(--txt);font-family:'Montserrat',system-ui,-apple-system,Segoe UI,Roboto,sans-serif;line-height:1.4;min-height:100vh}
+#app{max-width:520px;margin:0 auto;min-height:100vh;padding-bottom:40px}
+button,input,select,textarea{font:inherit;color:inherit}
+.top{position:sticky;top:0;z-index:5;background:var(--pet);color:#fff;display:flex;align-items:center;gap:10px;padding:12px 14px;padding-top:max(12px,env(safe-area-inset-top))}
+.brand{display:flex;align-items:center;gap:10px;flex:1;min-width:0}
+.brand b{display:block;font-weight:800;letter-spacing:.5px;font-size:1.1rem}
+.brand small{display:block;opacity:.8;font-size:.7rem}
+.logo{width:42px;height:42px;border-radius:12px;background:var(--noche);display:grid;place-items:center;font-weight:800;color:#fff;font-size:1.3rem;flex:none;overflow:hidden}
+.logo img{width:100%;height:100%;object-fit:contain}
+.ttl{flex:1;font-weight:700;font-size:1.05rem;text-align:center}
+.back,.usr{background:rgba(255,255,255,.14);border:0;color:#fff;border-radius:20px;padding:8px 14px;font-weight:600;font-size:.85rem;cursor:pointer}
+main{padding:14px}
+.demo{background:var(--ambar2);color:var(--noche);text-align:center;font-size:.75rem;font-weight:600;padding:6px 10px}
+.card{background:var(--card);border:1px solid var(--linea);border-radius:18px;padding:14px;margin-bottom:12px}
+.card h3{margin:0 0 8px;font-size:1rem}
+.hero{background:linear-gradient(135deg,var(--pet),var(--pet2));color:#fff;border:0}
+.hero .sub{color:#d6e6ee}
+.hello{font-size:1.25rem;font-weight:800;margin:4px 0 12px}
+.sub{color:var(--sub);font-size:.82rem}
+.grow{flex:1;min-width:0}
+.item{display:flex;align-items:center;gap:12px;background:var(--card);border:1px solid var(--linea);border-radius:16px;padding:11px 12px;margin-bottom:9px}
+.item b{font-weight:700}
+.av{width:48px;height:48px;border-radius:14px;background:var(--pet);color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;font-weight:800;font-size:1.05rem;line-height:1;flex:none}
+.av small{font-size:.58rem;font-weight:600;opacity:.85;margin-top:2px;text-transform:uppercase}
+.av.hoy{background:var(--ambar);color:var(--noche)}
+.btn{border:0;border-radius:14px;padding:12px 16px;font-weight:700;cursor:pointer;background:var(--pet);color:#fff;font-size:.9rem}
+.btn.sm{padding:8px 12px;font-size:.78rem;border-radius:12px}
+.btn.amb{background:var(--ambar);color:var(--noche)}
+.btn.ghost{background:transparent;border:1.5px solid var(--pet);color:var(--pet)}
+.btn.dng{background:transparent;border:1.5px solid var(--mal);color:var(--mal)}
+.btn.full{width:100%}
+.btn.on{background:var(--pet);color:#fff}
+.btn:disabled{opacity:.5}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.row.sp{justify-content:space-between}
+.chips{display:flex;gap:8px;overflow-x:auto;padding:2px 0 10px;scrollbar-width:none}
+.chip{flex:none;border:1.5px solid var(--linea);background:var(--card);border-radius:20px;padding:8px 14px;font-weight:600;font-size:.82rem;cursor:pointer}
+.chip.on{background:var(--pet);border-color:var(--pet);color:#fff}
+.tabs{display:flex;gap:6px;background:#EADFC9;border-radius:16px;padding:5px;margin-bottom:12px}
+.tabs button{flex:1;border:0;background:transparent;border-radius:12px;padding:10px 4px;font-weight:700;font-size:.78rem;cursor:pointer;color:var(--sub)}
+.tabs button.on{background:var(--card);color:var(--pet);box-shadow:0 1px 4px rgba(0,0,0,.12)}
+.tiles{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.tile{background:var(--card);border:1px solid var(--linea);border-radius:18px;padding:14px;text-align:left;cursor:pointer;display:flex;flex-direction:column;gap:4px;min-height:104px}
+.tile .ic{font-size:1.7rem}
+.tile b{font-size:.92rem;line-height:1.2}
+.tile span.sub{font-size:.72rem}
+input,select,textarea{width:100%;background:#fff;border:1.5px solid var(--linea);border-radius:12px;padding:12px;font-size:1rem}
+input:focus,select:focus,textarea:focus{outline:none;border-color:var(--pet)}
+.fld{margin-bottom:12px}
+.fld label{display:block;font-weight:600;font-size:.8rem;margin-bottom:5px;color:var(--pet)}
+label.chk{display:flex;align-items:center;gap:10px;font-weight:600;margin-bottom:12px}
+label.chk input{width:22px;height:22px}
+.search{margin-bottom:10px}
+.badge{display:inline-block;border-radius:10px;padding:2px 9px;font-size:.7rem;font-weight:700;background:var(--pet);color:#fff}
+.badge.amb{background:var(--ambar);color:var(--noche)}
+.badge.gris{background:#E4D9C2;color:var(--sub)}
+.note{background:#F3E7C9;border-radius:12px;padding:9px 12px;font-size:.78rem;margin-bottom:12px;color:#5b4a1d}
+.empty{text-align:center;color:var(--sub);padding:26px 10px;font-size:.9rem}
+.ov{position:fixed;inset:0;background:rgba(11,34,51,.55);z-index:20;display:flex;align-items:flex-end;justify-content:center}
+.ov[hidden]{display:none}
+.sheet{background:var(--crema);width:100%;max-width:520px;max-height:92vh;overflow:auto;border-radius:24px 24px 0 0;padding:18px 16px 26px}
+.sheet h2{margin:0 0 14px;font-size:1.15rem}
+.acts{display:flex;gap:8px;margin-top:6px}
+.acts .btn{flex:1}
+#toast{position:fixed;left:50%;bottom:26px;transform:translateX(-50%);background:var(--noche);color:#fff;padding:11px 18px;border-radius:22px;font-size:.85rem;font-weight:600;z-index:30;opacity:0;pointer-events:none;transition:opacity .25s;max-width:90%;text-align:center}
+#toast.on{opacity:1}
+.bar{height:9px;border-radius:6px;background:#E8DDC6;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--ambar);border-radius:6px}
+.num{font-size:1.9rem;font-weight:800;color:var(--pet);line-height:1}
+.kpis{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:12px}
+.kpis .card{margin:0;text-align:center}
+.login{padding:34px 20px}
+.login .logo{width:76px;height:76px;font-size:2.4rem;margin:0 auto 12px;border-radius:22px}
+.login h1{text-align:center;margin:0;font-size:1.5rem}
+.login p{text-align:center;color:var(--sub);margin:4px 0 22px;font-size:.85rem}
+.err{background:#F6DCD5;color:var(--mal);border-radius:12px;padding:9px 12px;font-size:.82rem;font-weight:600;margin-bottom:12px}
+.lines{margin:6px 0 0;padding-left:18px;font-size:.88rem}
+.lines li{margin-bottom:3px}
+.tog{width:30px;height:30px;border-radius:9px;border:2px solid var(--pet);display:grid;place-items:center;flex:none;font-weight:800;color:#fff}
+.tog.on{background:var(--pet)}
+.pickrow{display:flex;align-items:center;gap:12px;padding:11px 4px;border-bottom:1px solid var(--linea);cursor:pointer}
+.det{background:var(--card);border:1px solid var(--linea);border-radius:16px;margin-bottom:10px;overflow:hidden}
+.det summary{padding:14px;font-weight:700;cursor:pointer;list-style:none}
+.det summary::-webkit-details-marker{display:none}
+.det summary::after{content:'＋';float:right;color:var(--pet)}
+.det[open] summary::after{content:'−'}
+.detb{padding:0 14px 8px}
+.detb p{margin:0 0 12px;font-size:.95rem}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<div id="ov" class="ov" hidden></div>
+<div id="toast"></div>
+
+<script type="module">
+/* ============================================================
+   CONFIGURACIÓN — aquí cambias nombre, reuniones y Firebase
+   ============================================================ */
+const CONFIG = {
+  iglesia: 'X Gracia',
+  lema: 'Vivimos, amamos, servimos',
+  dipticoUrl: 'diptico.pdf',         // el PDF va en la misma carpeta que el index.html. Vacío = no muestra el botón
+  logoUrl: '',                       // ej. 'logo.png' (subido junto al index.html). Vacío = letra X
+  reuniones: ['Viernes · Noches xGracia', 'Domingo · XGK niños', 'Domingo · Servicio (Santa Cena)', 'Otra reunión'],
+  // Conexión con el Excel (ver sheet-conexion/PASOS.md). Vacío = no se conecta.
+  hojaUrl:'https://script.google.com/macros/s/AKfycbyoY-q4CHCCxeDrwUtMh3Ryp77Jmsar_dnEily_T2jccP1aSolEQ2YStBNDMbjIWSlo/exec',
+  hojaClave:'xg-0583fd1fbc9c9b7d',
+  // Pega aquí los datos de tu proyecto Firebase (ver instrucciones). Vacío = MODO PRUEBA.
+  firebase: { apiKey: 'AIzaSyAsxiVF-rqohJcsABdo1r5dzpV-O_hr2ug', authDomain: 'familia-x-gracia.firebaseapp.com', projectId: 'familia-x-gracia', appId: '1:1094047510163:web:666a7f5b6b2af5fa4e2766' }
+};
+
+
+/* Contenido tomado del díptico "Bienvenido a casa" (si cambia, edítalo aquí) */
+CONFIG.identidad = {
+  somos: ['X Gracia: una comunidad cristocéntrica, creativa, contemporánea y real.', 'No fingimos perfección. Vivimos por gracia, avanzando con fe y aprendiendo cada día.', 'Creemos en un Dios que transforma y en un Espíritu Santo que nos guía, fortalece y acompaña en cada paso.', 'Somos una iglesia que ama, sirve y crece, buscando honrar a Dios en todo lo que hacemos.'],
+  cierre: 'Una comunidad real. Una fe viva. Todo por gracia.',
+  valores: [
+    ['Vivir el reino de Dios', 'Una vida real con Jesús. Amamos Su Palabra, adoramos con libertad y seguimos al Espíritu Santo. No es religión, es vida con Dios aquí y ahora.'],
+    ['Amigos: respuestas del cielo', 'Creemos en relaciones auténticas donde Dios sana y nos hace crecer. No caminamos solos: somos familia, unidos por amor real.'],
+    ['Generosidad y gracia', 'Vivimos con manos abiertas: servimos, perdonamos y compartimos con alegría, dando lo mejor de nosotros a Dios y a los demás.']],
+  creemos: ['Dios es Padre, Hijo y Espíritu Santo.', 'La salvación es por gracia, no por méritos.', 'La muerte y resurrección de Jesucristo nos dan una nueva vida.', 'La Biblia es nuestra guía viva y verdadera.', 'El Espíritu Santo está activo hoy: transforma, guía y equipa con Sus dones.', 'Dios no llama a los capacitados, sino que capacita a los llamados.', 'La oración fortalece nuestra relación con Dios.', 'La adoración es nuestro estilo de vida: honramos a Dios con todo lo que hacemos.', 'El servir es una expresión de amor: amamos lo que hacemos, pero más a quien lo hacemos.', 'La iglesia es familia, hospital, escuela y ejército con misión; la novia de Cristo, viva y funcional en todo aspecto.', 'Vivimos en comunidad, crecemos en fe, nos formamos como discípulos de Cristo y servimos con propósito.', 'Esperamos el regreso de Jesucristo, nuestra esperanza eterna.'],
+  camino: [['Conoce', 'Conoce a Jesús y haz nuevos amigos.'], ['Crece', 'Profundiza en tu fe y en tu relación con Dios.'], ['Descubre', 'Descubre lo que Dios puso en ti.'], ['Sirve', 'Ponlo en acción y sé parte de la familia.']]
+};
+
+/* ============================================================
+   UTILIDADES
+   ============================================================ */
+const $ = (s, r = document) => r.querySelector(s);
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const norm = s => String(s || '').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '');
+const pad = n => String(n).padStart(2, '0');
+const iso = d => d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate());
+const today = () => iso(new Date());
+const parse = s => { const [y, m, d] = String(s).split('-').map(Number); return new Date(y, m - 1, d); };
+const addDays = (s, n) => { const d = parse(s); d.setDate(d.getDate() + n); return iso(d); };
+const MES3 = ['ene', 'feb', 'mar', 'abr', 'may', 'jun', 'jul', 'ago', 'sep', 'oct', 'nov', 'dic'];
+const DIA3 = ['dom', 'lun', 'mar', 'mié', 'jue', 'vie', 'sáb'];
+const fdate = s => { if (!s) return ''; const d = parse(s); return DIA3[d.getDay()] + ' ' + d.getDate() + ' ' + MES3[d.getMonth()]; };
+const money = n => 'S/ ' + (Number(n) || 0).toLocaleString('es-PE', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+const uid = () => Math.random().toString(36).slice(2, 10) + Date.now().toString(36).slice(-4);
+const first = n => String(n || '').trim().split(/\s+/)[0];
+const mailOf = u => norm(u).replace(/[^a-z0-9._-]/g, '') + '@xgracia.app';
+const wa = (tel, msg) => { let n = String(tel || '').replace(/\D/g, ''); if (n.length === 9) n = '51' + n; return 'https://wa.me/' + n + '?text=' + encodeURIComponent(msg || ''); };
+const ROLES = { admin: 'Administrador', servidor: 'Servidor', monitor: 'Monitor' };
+
+let toastT;
+function toast(m) { const t = $('#toast'); t.textContent = m; t.classList.add('on'); clearTimeout(toastT); toastT = setTimeout(() => t.classList.remove('on'), 2200); }
+
+/* ============================================================
+   ESTADO + PERMISOS
+   ============================================================ */
+const S = { user: null, tabs: {}, q: '', filt: {}, as: null, rep: null, form: null, pick: null, needSetup: false, setupView: false, err: '' };
+const D = { col: {} };
+const FB = {};   // se llena si hay Firebase
+const DEMO = !CONFIG.firebase.apiKey;
+
+const myId = () => S.user?.uid || S.user?.id;
+const isAdmin = () => S.user?.rol === 'admin';
+const isPast = () => S.user?.rol === 'admin';
+const isStaff = () => ['admin', 'servidor'].includes(S.user?.rol);
+function canR(c) {
+  if (['salud', 'oraciones', 'visitas'].includes(c)) return isPast();
+  if (c === 'finanzas' || c === 'users') return isAdmin();
+  if (['informes', 'inventario', 'bajas'].includes(c)) return isPast() || S.user?.rol === 'monitor';
+  if (['nuevos', 'grupos', 'discipulado'].includes(c)) return isStaff();
+  return true;
+}
+function canW(c) {
+  if (['ninos', 'checkins', 'avisos'].includes(c)) return !!S.user;
+  if (['informes', 'inventario', 'bajas'].includes(c)) return canR(c);
+  return canR(c) && (c === 'users' ? isAdmin() : (['salud', 'oraciones', 'visitas', 'finanzas'].includes(c) ? true : isStaff()));
+}
+const COLS = ['miembros', 'informes', 'inventario', 'bajas', 'nuevos', 'ninos', 'checkins', 'oraciones', 'salud', 'visitas', 'eventos', 'programa', 'voluntarios', 'discipulado', 'grupos', 'finanzas', 'avisos', 'users'];
+const L = c => D.col[c] || [];
+const find = (c, id) => L(c).find(x => x.id === id);
+
+/* ============================================================
+   FORMULARIOS (esquemas)
+   ============================================================ */
+const RE = () => CONFIG.reuniones;
+const CATS = ['Limpieza', 'Descartables', 'Cafetín', 'Santa Cena', 'Materiales Kids', 'Oficina', 'Otro'];
+const SCHEMA = {
+  miembros: { t: 'Hermano(a)', f: [
+    { k: 'nombre', l: 'Nombre completo', req: 1 },
+    { k: 'nac', l: 'Fecha de cumpleaños', t: 'date' },
+    { k: 'tel', l: 'Celular (WhatsApp)', t: 'tel' },
+    { k: 'tipo', l: 'Grupo', t: 'select', o: ['Adulto', 'Joven', 'Adolescente'] },
+    { k: 'nota', l: 'Nota (opcional)', t: 'textarea' }] },
+  nuevos: { t: 'Persona nueva', f: [
+    { k: 'nombre', l: 'Nombre', req: 1 },
+    { k: 'tel', l: 'Celular', t: 'tel' },
+    { k: 'fecha', l: 'Fecha de visita', t: 'date', d: 'today', req: 1 },
+    { k: 'invitadoPor', l: '¿Quién la invitó?' },
+    { k: 'estado', l: 'Estado', t: 'select', o: ['Nuevo', 'Contactado', 'Se integró', 'Ya no viene'], d: 'Nuevo' },
+    { k: 'nota', l: 'Nota', t: 'textarea' }] },
+  ninos: { t: 'Niño(a)', f: [
+    { k: 'nombre', l: 'Nombre del niño(a)', req: 1 },
+    { k: 'nac', l: 'Fecha de cumpleaños', t: 'date' },
+    { k: 'apoderado', l: 'Papá, mamá o apoderado', req: 1 },
+    { k: 'tel', l: 'Celular del apoderado', t: 'tel' },
+    { k: 'nota', l: 'Indicaciones (ej. quién lo recoge)', t: 'textarea' }] },
+  oraciones: { t: 'Pedido de oración', f: [
+    { k: 'persona', l: 'Persona', req: 1, dl: 1 },
+    { k: 'peticion', l: 'Pedido de oración', t: 'textarea', req: 1 },
+    { k: 'fecha', l: 'Fecha', t: 'date', d: 'today' },
+    { k: 'estado', l: 'Estado', t: 'select', o: ['Orando', 'Respondida'], d: 'Orando' }] },
+  salud: { t: 'Caso de salud', f: [
+    { k: 'persona', l: 'Persona', req: 1, dl: 1 },
+    { k: 'situacion', l: 'Situación', t: 'textarea', req: 1 },
+    { k: 'lugar', l: 'Dónde está', t: 'select', o: ['En casa', 'Hospital', 'Clínica', 'Otro'] },
+    { k: 'fecha', l: 'Desde', t: 'date', d: 'today' },
+    { k: 'llamada', l: 'Ya se hizo la llamada pastoral', t: 'check' },
+    { k: 'visita', l: 'Ya se hizo la visita', t: 'check' },
+    { k: 'seguimiento', l: 'Seguimiento / qué falta', t: 'textarea' },
+    { k: 'estado', l: 'Estado', t: 'select', o: ['Abierto', 'Resuelto'], d: 'Abierto' }] },
+  visitas: { t: 'Visita pastoral', f: [
+    { k: 'persona', l: 'Persona o familia', req: 1, dl: 1 },
+    { k: 'fecha', l: 'Fecha', t: 'date', d: 'today', req: 1 },
+    { k: 'tipo', l: 'Tipo', t: 'select', o: ['En casa', 'Hospital', 'Otro'] },
+    { k: 'nota', l: 'Qué se conversó / pendientes', t: 'textarea' }] },
+  eventos: { t: 'Evento', f: [
+    { k: 'titulo', l: 'Nombre del evento', req: 1 },
+    { k: 'fecha', l: 'Fecha', t: 'date', req: 1 },
+    { k: 'hora', l: 'Hora', t: 'time' },
+    { k: 'lugar', l: 'Lugar' },
+    { k: 'detalle', l: 'Detalle', t: 'textarea' }] },
+  programa: { t: 'Programa', f: [
+    { k: 'fecha', l: 'Fecha', t: 'date', d: 'today', req: 1 },
+    { k: 'reunion', l: 'Reunión', t: 'select', o: RE },
+    { k: 'orden', l: 'Orden (una línea por momento. Ej: 8:30 Bienvenida – Juan)', t: 'textarea', req: 1 }] },
+  voluntarios: { t: 'Servicio', f: [
+    { k: 'fecha', l: 'Fecha', t: 'date', d: 'today', req: 1 },
+    { k: 'reunion', l: 'Reunión', t: 'select', o: RE },
+    { k: 'area', l: 'Área', t: 'select', o: ['Adoración', 'Controles', 'Cafetín', 'Limpieza', 'Santa Cena', 'Enseñanza', 'XGracia Kids', 'Atmósfera', 'Otra'] },
+    { k: 'persona', l: 'Quién sirve', req: 1, dl: 1 }] },
+  discipulado: { t: 'Ruta de discipulado', f: [
+    { k: 'curso', l: 'Nombre (ej. Connected)', req: 1 },
+    { k: 'nota', l: 'Descripción', t: 'textarea' }] },
+  grupos: { t: 'Grupo pequeño', f: [
+    { k: 'nombre', l: 'Nombre del grupo', req: 1 },
+    { k: 'lider', l: 'Líder', dl: 1 },
+    { k: 'dia', l: 'Día', t: 'select', o: ['Lunes', 'Martes', 'Miércoles', 'Jueves', 'Viernes', 'Sábado', 'Domingo'] },
+    { k: 'hora', l: 'Hora', t: 'time' },
+    { k: 'lugar', l: 'Lugar' }] },
+  finanzas: { t: 'Registro de reunión', f: [
+    { k: 'fecha', l: 'Fecha', t: 'date', d: 'today', req: 1 },
+    { k: 'reunion', l: 'Reunión', t: 'select', o: RE },
+    { k: 'tipo', l: 'Tipo', t: 'select', o: ['Ofrendas', 'Diezmos'] },
+    { k: 'monto', l: 'Monto (S/)', t: 'number', req: 1 },
+    { k: 'nota', l: 'Nota', t: 'textarea' }] },
+  informes: { t: 'Reporte de la reunión', f: [
+    { k: 'fecha', l: 'Fecha de la reunión', t: 'date', d: 'today', req: 1 },
+    { k: 'reunion', l: 'Reunión', t: 'select', o: RE },
+    { k: 'asistentes', l: '¿Cuántas personas asistieron? (sin contar a quienes sirvieron)', t: 'number', req: 1 },
+    { k: 'nuevos', l: '¿Cuántas personas nuevas vinieron?', t: 'number' },
+    { k: 'diezmos', l: 'Diezmos contados (S/)', t: 'number' },
+    { k: 'ofrendas', l: 'Ofrendas contadas (S/)', t: 'number' },
+    { k: 'especiales', l: 'Ofrendas especiales (S/), si hubo', t: 'number' },
+    { k: 'puntual', l: 'Empezamos a la hora', t: 'check', d: true },
+    { k: 'horaInicio', l: 'Si no fue a la hora: ¿a qué hora empezó?', t: 'time' },
+    { k: 'ordenado', l: 'Dejamos todo ordenado y limpio', t: 'check', d: true },
+    { k: 'comprar', l: '¿Falta comprar algo?', t: 'textarea' },
+    { k: 'pendiente', l: '¿Hay algo malogrado o pendiente por arreglar?', t: 'textarea' },
+    { k: 'cuidar', l: '¿Alguien necesita visita u oración? (nombre y motivo)', t: 'textarea' },
+    { k: 'nota', l: 'Algo más que quieras contar', t: 'textarea' }] },
+  inventario: { t: 'Producto', f: [
+    { k: 'nombre', l: 'Producto', req: 1 },
+    { k: 'categoria', l: 'Categoría', t: 'select', o: CATS },
+    { k: 'tipo', l: 'Tipo', t: 'select', o: ['Consumible', 'Duradero'], d: 'Consumible' },
+    { k: 'cantidad', l: 'Cantidad que hay ahora (puede ser 0.5)', t: 'number' },
+    { k: 'minimo', l: 'Avisar cuando quede esta cantidad o menos (solo consumibles)', t: 'number' },
+    { k: 'nota', l: 'Nota', t: 'textarea' }] },
+  avisos: { t: 'Aviso', f: [{ k: 'texto', l: 'Escribe el aviso', t: 'textarea', req: 1 }] }
+};
+
+function fieldHTML(f, v) {
+  const id = 'f_' + f.k;
+  if (f.t === 'check') return `<label class="chk"><input type="checkbox" id="${id}" ${v ? 'checked' : ''}> ${esc(f.l)}</label>`;
+  let inp;
+  if (f.t === 'textarea') inp = `<textarea id="${id}" rows="3">${esc(v)}</textarea>`;
+  else if (f.t === 'select') { const o = typeof f.o === 'function' ? f.o() : f.o; inp = `<select id="${id}">${o.map(x => `<option ${x === v ? 'selected' : ''}>${esc(x)}</option>`).join('')}</select>`; }
+  else inp = `<input id="${id}" type="${f.t || 'text'}" value="${esc(v)}" ${f.dl ? 'list="dl_per"' : ''} ${f.t === 'number' ? 'inputmode="decimal" step="0.01"' : ''} ${f.t === 'tel' ? 'inputmode="tel"' : ''}>`;
+  return `<div class="fld"><label for="${id}">${esc(f.l)}</label>${inp}</div>`;
+}
+function openModal(html) { const o = $('#ov'); o.innerHTML = `<div class="sheet">${html}</div>`; o.hidden = false; }
+function closeModal() { const o = $('#ov'); o.hidden = true; o.innerHTML = ''; S.form = null; S.pick = null; }
+$('#ov').addEventListener('click', e => { if (e.target.id === 'ov') closeModal(); });
+
+/* ============================================================
+   CONEXIÓN CON EL EXCEL (hoja Reuniones) + dinero del reporte
+   ============================================================ */
+const OUT_KEY = 'xg_outbox';
+const outbox = () => { try { return JSON.parse(localStorage.getItem(OUT_KEY) || '[]'); } catch { return []; } };
+let vaciando = false;
+async function hojaVaciar() {
+  if (!CONFIG.hojaUrl || vaciando) return; vaciando = true;
+  try {
+    let q = outbox();
+    while (q.length) {
+      await fetch(CONFIG.hojaUrl, { method: 'POST', mode: 'no-cors', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify({ ...q[0], clave: CONFIG.hojaClave }) });
+      q.shift(); localStorage.setItem(OUT_KEY, JSON.stringify(q));
+    }
+  } catch (e) { console.warn('hoja', e); } finally { vaciando = false; }
+}
+function hojaEnviar(p) {
+  if (!CONFIG.hojaUrl) return;
+  const q = outbox(); q.push({ ...p, t: Date.now() }); localStorage.setItem(OUT_KEY, JSON.stringify(q)); hojaVaciar();
+}
+async function hojaCargar() {
+  if (!CONFIG.hojaUrl) return;
+  try { const r = await fetch(CONFIG.hojaUrl + '?accion=proximos&clave=' + encodeURIComponent(CONFIG.hojaClave)); const j = await r.json(); if (j.ok) { S.cal = j.items || []; render(); } } catch (e) { console.warn('cal', e); }
+}
+window.addEventListener('online', hojaVaciar);
+async function afterInforme(rid, o, prev) {
+  const defs = [['d', 'Diezmos', 'diezmos', ''], ['o', 'Ofrendas', 'ofrendas', ''], ['e', 'Ofrendas', 'especiales', 'Ofrenda especial']];
+  for (const [k, tipo, f, nota] of defs) {
+    const m = Number(o[f]) || 0, antes = Number(prev?.[f]) || 0;
+    if (m > 0 || antes > 0) {
+      try { await D.put('finanzas', 'inf_' + rid + '_' + k, { fecha: o.fecha, reunion: o.reunion, tipo, monto: m, nota, uid: myId(), por: S.user?.nombre || '', creado: Date.now() }); }
+      catch (e) { console.warn('finanzas', e); }
+    }
+  }
+  if (prev && prev.fecha && prev.fecha !== o.fecha) hojaEnviar({ fecha: prev.fecha, limpiar: true });
+  hojaEnviar({ fecha: o.fecha, reunion: o.reunion, asistentes: Number(o.asistentes) || 0, nuevos: Number(o.nuevos) || 0, puntual: !!o.puntual, diezmos: Number(o.diezmos) || 0, ofrendas: Number(o.ofrendas) || 0, especiales: Number(o.especiales) || 0 });
+}
+
+function openForm(col, id, pre = {}) {
+  const sc = SCHEMA[col]; const cur = id ? find(col, id) : null;
+  S.form = { col, id };
+  const names = [...new Set([...L('miembros').map(m => m.nombre), ...L('nuevos').map(m => m.nombre)])].sort();
+  const body = sc.f.map(f => {
+    let v = cur ? cur[f.k] : (pre[f.k] ?? (f.d === 'today' ? today() : f.d ?? ''));
+    return fieldHTML(f, v);
+  }).join('');
+  openModal(`<h2>${id ? 'Editar' : 'Agregar'} · ${esc(sc.t)}</h2><datalist id="dl_per">${names.map(n => `<option value="${esc(n)}">`).join('')}</datalist>${body}
+    <div class="acts"><button class="btn ghost" data-act="closeModal">Cancelar</button><button class="btn" data-act="saveForm">Guardar</button></div>
+    ${id && canDel(col, cur) ? `<div class="acts"><button class="btn dng" data-act="delForm">Eliminar</button></div>` : ''}`);
+}
+function canDel(col, it) {
+  if (col === 'avisos') return isAdmin() || isPast() || it?.por === S.user.nombre;
+  return canW(col);
+}
+
+/* ============================================================
+   CAPA DE DATOS  (Firebase en vivo  /  modo prueba local)
+   ============================================================ */
+function seed() {
+  const t = new Date();
+  const off = (n, y) => iso(new Date(t.getFullYear() - y, t.getMonth(), t.getDate() + n));
+  const m = (nombre, o, y, tel, tipo) => ({ id: uid(), nombre, nac: off(o, y), tel, tipo });
+  const miembros = [m('Rosa Mamani', 0, 52, '987654321', 'Adulto'), m('Carlos Ríos', 3, 45, '987111222', 'Adulto'), m('Lucía Huamán', 9, 19, '987333444', 'Joven'),
+    m('Pedro Condori', -2, 63, '', 'Adulto'), m('Ana Flores', 20, 16, '987555666', 'Adolescente'), m('Marta Quispe', 40, 58, '987777888', 'Adulto'), m('Julio Vargas', 75, 34, '', 'Adulto')];
+  const ninos = [{ id: uid(), nombre: 'Mía Ríos', nac: off(5, 8), apoderado: 'Carlos Ríos', tel: '987111222', nota: '' }, { id: uid(), nombre: 'Diego Flores', nac: off(60, 7), apoderado: 'Ana Flores', tel: '', nota: '' }];
+  const f1 = addDays(today(), -((t.getDay() + 2) % 7 || 7));
+  return { miembros, ninos,
+    nuevos: [{ id: uid(), nombre: 'Familia Salas', tel: '987000111', fecha: f1, invitadoPor: 'Rosa Mamani', estado: 'Nuevo', nota: '' }],
+    checkins: [], oraciones: [{ id: uid(), persona: 'Pedro Condori', peticion: 'Trabajo estable para su familia', fecha: f1, estado: 'Orando' }],
+    salud: [{ id: uid(), persona: 'Marta Quispe', situacion: 'Operación de rodilla', lugar: 'Clínica', fecha: f1, llamada: true, visita: false, seguimiento: 'Visitarla esta semana', estado: 'Abierto' }],
+    visitas: [], eventos: [{ id: uid(), titulo: 'Noche de visión', fecha: addDays(today(), 10), hora: '20:30', lugar: 'Auditorio', detalle: '' }],
+    programa: [{ id: uid(), fecha: addDays(today(), 3), reunion: CONFIG.reuniones[0], orden: '8:00 Oración del equipo\n8:30 Bienvenida\n8:40 Adoración\n9:00 Enseñanza\n9:40 Cafetín y conversación' }],
+    voluntarios: [{ id: uid(), fecha: addDays(today(), 3), reunion: CONFIG.reuniones[0], area: 'Cafetín', persona: 'Rosa Mamani' }],
+    discipulado: [{ id: uid(), curso: 'Connected', nota: 'Curso de crecimiento', completados: [miembros[0].id] }],
+    grupos: [{ id: uid(), nombre: 'Grupo Esperanza', lider: 'Carlos Ríos', dia: 'Viernes', hora: '20:30', lugar: 'Local de la iglesia', miembros: [miembros[0].id, miembros[1].id] }],
+    informes: [{ id: uid(), uid: 'u3', por: 'Monitora Demo', fecha: f1, reunion: CONFIG.reuniones[0], asistentes: 9, nuevos: 1, puntual: true, ordenado: true, comprar: 'Vasos descartables', pendiente: '', cuidar: '', nota: 'Buena noche, mucha participación.' }],
+    inventario: [{ id: uid(), nombre: 'Limpia piso', categoria: 'Limpieza', tipo: 'Consumible', cantidad: 1, minimo: 2, nota: '' }, { id: uid(), nombre: 'Vasos descartables', categoria: 'Cafetín', tipo: 'Consumible', cantidad: 0.5, minimo: 1, nota: '' }, { id: uid(), nombre: 'Escoba', categoria: 'Limpieza', tipo: 'Duradero', cantidad: 3, minimo: 0, nota: '' }],
+    bajas: [], finanzas: [], avisos: [{ id: uid(), texto: 'Bienvenidos a la nueva app de la iglesia. Revisen aquí los avisos cada semana.', fecha: today(), por: 'Administrador' }],
+    users: [{ id: 'u1', usuario: 'admin', pass: '123456', nombre: 'Administrador Demo', rol: 'admin', activo: true }, { id: 'u2', usuario: 'servidor', pass: '123456', nombre: 'Servidor Demo', rol: 'servidor', activo: true }, { id: 'u3', usuario: 'monitor', pass: '123456', nombre: 'Monitora Demo', rol: 'monitor', activo: true }] };
+}
+function demoSave() { localStorage.setItem('xg_demo', JSON.stringify(D.col)); }
+
+D.add = async (c, o) => {
+  o = { ...o, creado: Date.now(), por: S.user?.nombre || '' };
+  if (DEMO) { const id = uid(); (D.col[c] = D.col[c] || []).push({ id, ...o }); demoSave(); render(); return id; }
+  const r = await FB.fs.addDoc(FB.fs.collection(FB.db, c), o); return r.id;
+};
+D.put = async (c, id, o) => {
+  if (DEMO) { const l = D.col[c] = D.col[c] || []; const i = l.findIndex(x => x.id === id); if (i >= 0) l[i] = { ...l[i], ...o }; else l.push({ id, ...o }); demoSave(); render(); return; }
+  await FB.fs.setDoc(FB.fs.doc(FB.db, c, id), o, { merge: true });
+};
+D.del = async (c, id) => {
+  if (DEMO) { D.col[c] = L(c).filter(x => x.id !== id); demoSave(); render(); return; }
+  await FB.fs.deleteDoc(FB.fs.doc(FB.db, c, id));
+};
+
+async function fbInit() {
+  const base = 'https://www.gstatic.com/firebasejs/10.14.1/';
+  const [app, auth, fs] = await Promise.all([import(base + 'firebase-app.js'), import(base + 'firebase-auth.js'), import(base + 'firebase-firestore.js')]);
+  FB.app = app.initializeApp(CONFIG.firebase); FB.auth = auth.getAuth(FB.app); FB.a = auth; FB.fs = fs; FB.appMod = app;
+  try { FB.db = fs.initializeFirestore(FB.app, { localCache: fs.persistentLocalCache({ tabManager: fs.persistentMultipleTabManager() }) }); }
+  catch { FB.db = fs.getFirestore(FB.app); }
+  try { const s = await fs.getDoc(fs.doc(FB.db, 'config', 'setup')); S.needSetup = !s.exists(); } catch { S.needSetup = false; }
+  auth.onAuthStateChanged(FB.auth, async u => {
+    if (S.settingUp) return;
+    if (!u) { stopSubs(); S.user = null; render(); return; }
+    await startSession(u);
+  });
+}
+function stopSubs() { (FB.unsubs || []).forEach(f => f()); FB.unsubs = []; D.col = {}; }
+
+async function startSession(u) {
+  try {
+    const snap = await FB.fs.getDoc(FB.fs.doc(FB.db, 'users', u.uid));
+    if (!snap.exists() || snap.data().activo === false) { S.err = 'Tu usuario todavía no tiene acceso. Avísale al administrador.'; await FB.a.signOut(FB.auth); S.user = null; render(); return; }
+    S.user = { uid: u.uid, ...snap.data() }; S.err = '';
+    stopSubs();
+    FB.unsubs = COLS.filter(canR).map(c => FB.fs.onSnapshot((c === 'informes' && S.user.rol === 'monitor') ? FB.fs.query(FB.fs.collection(FB.db, c), FB.fs.where('uid', '==', S.user.uid)) : FB.fs.collection(FB.db, c), s => { D.col[c] = s.docs.map(x => ({ id: x.id, ...x.data() })); render(); }, e => console.warn(c, e.code)));
+    if (!location.hash) location.hash = '#/home';
+    render();
+  } catch (e) { console.error(e); S.err = 'No se pudo conectar. Revisa tu internet.'; render(); }
+}
+
+/* ============================================================
+   CUMPLEAÑOS
+   ============================================================ */
+function bd(nac) {
+  const [y, m, d] = nac.split('-').map(Number); const now = new Date(); const t0 = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+  let c = new Date(t0.getFullYear(), m - 1, d); if (c < t0) c = new Date(t0.getFullYear() + 1, m - 1, d);
+  return { dias: Math.round((c - t0) / 864e5), fecha: c, edad: y > 1925 ? c.getFullYear() - y : null };
+}
+function bdayList() {
+  const out = [];
+  L('miembros').forEach(m => m.nac && out.push({ ...bd(m.nac), nombre: m.nombre, tel: m.tel, tipo: m.tipo || 'Adulto' }));
+  L('ninos').forEach(n => n.nac && out.push({ ...bd(n.nac), nombre: n.nombre, tel: n.tel, tipo: 'Niño' }));
+  return out.sort((a, b) => a.dias - b.dias);
+}
+function bRow(x) {
+  const when = x.dias === 0 ? '<span class="badge amb">¡HOY!</span>' : x.dias === 1 ? 'mañana' : 'en ' + x.dias + ' días';
+  return `<div class="item"><div class="av ${x.dias === 0 ? 'hoy' : ''}">${x.fecha.getDate()}<small>${MES3[x.fecha.getMonth()]}</small></div>
+  <div class="grow"><b>${esc(x.nombre)}</b><div class="sub">${x.tipo}${x.edad ? ' · cumple ' + x.edad : ''} · ${when}</div></div>
+  ${x.tel ? `<button class="btn sm amb" data-act="wa" data-tel="${esc(x.tel)}" data-kind="bday" data-n="${esc(x.nombre)}">Saludar</button>` : ''}</div>`;
+}
+
+/* ============================================================
+   COMPONENTES
+   ============================================================ */
+const chips = (k, opts, cur) => `<div class="chips">${opts.map(o => `<button class="chip ${o === cur ? 'on' : ''}" data-act="setf" data-k="${k}" data-v="${esc(o)}">${esc(o)}</button>`).join('')}</div>`;
+const tabBar = (m, list, cur) => `<div class="tabs">${list.map(([v, l]) => `<button class="${v === cur ? 'on' : ''}" data-act="tab" data-m="${m}" data-v="${v}">${l}</button>`).join('')}</div>`;
+const search = ph => `<input class="search" id="q" data-in="q" placeholder="${esc(ph || 'Buscar por nombre…')}" value="${esc(S.q)}" autocomplete="off">`;
+const empty = m => `<div class="empty">${m}</div>`;
+const addBtn = (col, label, pre) => canW(col) ? `<button class="btn full" style="margin-bottom:12px" data-act="add" data-col="${col}" ${pre ? `data-pre='${esc(JSON.stringify(pre))}'` : ''}>＋ ${label}</button>` : '';
+const editBtn = (col, id, label = 'Editar') => canW(col) ? `<button class="btn sm ghost" data-act="edit" data-col="${col}" data-id="${id}">${label}</button>` : '';
+const byName = (a, b) => String(a.nombre).localeCompare(String(b.nombre), 'es');
+const filterQ = (l, key = 'nombre') => { const q = norm(S.q); return q ? l.filter(x => norm(x[key]).includes(q)) : l; };
+const logo = () => `<div class="logo">${CONFIG.logoUrl ? `<img src="${esc(CONFIG.logoUrl)}" alt="">` : 'X'}</div>`;
+
+/* ============================================================
+   VISTAS
+   ============================================================ */
+function vLogin() {
+  const d = DEMO ? `<div class="note">🧪 <b>Modo prueba</b>: los datos se guardan solo en este celular. Entra con:</div>
+    <div class="row" style="margin-bottom:14px">${[['admin', 'Administrador'], ['servidor', 'Servidor'], ['monitor', 'Monitor']].map(([u, n]) => `<button class="btn sm ghost" data-act="demoIn" data-u="${u}">${n}</button>`).join('')}</div>` : '';
+  if (S.setupView) return `<div class="login">${logo()}<h1>Primera vez</h1><p>Crea la cuenta del administrador</p>
+    ${S.err ? `<div class="err">${esc(S.err)}</div>` : ''}
+    <div class="fld"><label>Tu nombre</label><input id="s_n" placeholder="Ej. Moisés"></div>
+    <div class="fld"><label>Usuario (sin espacios)</label><input id="s_u" autocapitalize="none" placeholder="Ej. moises"></div>
+    <div class="fld"><label>Contraseña (mínimo 6)</label><input id="s_p" type="password"></div>
+    <button class="btn full" data-act="doSetup">Crear administrador</button>
+    <button class="btn ghost full" style="margin-top:10px" data-act="toLogin">← Volver</button></div>`;
+  return `<div class="login">${logo()}<h1>Familia ${esc(CONFIG.iglesia)}</h1><p>${esc(CONFIG.lema)}</p>${d}
+    ${S.err ? `<div class="err">${esc(S.err)}</div>` : ''}
+    <div class="fld"><label>Usuario</label><input id="l_u" autocapitalize="none" autocomplete="username" placeholder="Tu nombre de usuario"></div>
+    <div class="fld"><label>Contraseña</label><input id="l_p" type="password" autocomplete="current-password"></div>
+    <button class="btn full" data-act="login">Entrar</button>
+    ${S.needSetup && !DEMO ? `<button class="btn ghost full" style="margin-top:10px" data-act="toSetup">Primera vez: crear administrador</button>` : ''}</div>`;
+}
+
+function vHome() {
+  const bl = bdayList().filter(x => x.tipo !== 'Niño' || ['monitor', 'admin'].includes(S.user.rol));
+  const hoy = bl.filter(x => x.dias === 0), sem = bl.filter(x => x.dias > 0 && x.dias <= 7);
+  let cum;
+  if (hoy.length) cum = `<b>🎂 Hoy cumple años</b>${hoy.map(x => `<div class="row sp" style="margin-top:8px"><span style="font-weight:700;font-size:1.05rem">${esc(x.nombre)}${x.edad ? ' · ' + x.edad : ''}</span>${x.tel ? `<button class="btn sm amb" data-act="wa" data-tel="${esc(x.tel)}" data-kind="bday" data-n="${esc(x.nombre)}">Saludar</button>` : ''}</div>`).join('')}`;
+  else if (bl.length) cum = `<b>🎂 Próximo cumpleaños</b><div style="margin-top:6px;font-size:1.05rem;font-weight:700">${esc(bl[0].nombre)}</div><div class="sub" style="color:#d6e6ee">${fdate(iso(bl[0].fecha))} · ${bl[0].dias === 1 ? 'mañana' : 'en ' + bl[0].dias + ' días'}</div>`;
+  else cum = `<b>🎂 Cumpleaños</b><div class="sub" style="color:#d6e6ee;margin-top:6px">Aún no hay fechas registradas.</div>`;
+  if (hoy.length && sem.length) cum += `<div class="sub" style="color:#d6e6ee;margin-top:10px">Esta semana: ${sem.slice(0, 4).map(x => esc(first(x.nombre)) + ' (' + DIA3[x.fecha.getDay()] + ' ' + x.fecha.getDate() + ')').join(', ')}</div>`;
+  else if (!hoy.length && sem.length > 1) cum += `<div class="sub" style="color:#d6e6ee;margin-top:10px">Esta semana: ${sem.slice(0, 4).map(x => esc(first(x.nombre))).join(', ')}</div>`;
+
+  const av = L('avisos').sort((a, b) => (b.creado || 0) - (a.creado || 0)).slice(0, 5);
+  const ev = L('eventos').filter(e => e.fecha >= today()).sort((a, b) => a.fecha.localeCompare(b.fecha))[0];
+  const pr = L('programa').filter(p => p.fecha >= today()).sort((a, b) => a.fecha.localeCompare(b.fecha))[0];
+  const sv = pr ? L('voluntarios').filter(v => v.fecha === pr.fecha) : [];
+  const inf = isPast() ? L('informes').sort((a, b) => b.fecha.localeCompare(a.fecha))[0] : null;
+  const pend = isPast() ? L('informes').filter(i => (i.comprar || i.pendiente) && !i.atendido).length : 0;
+  const low = (S.user.rol === 'monitor' || isPast()) ? lowStock().length : 0;
+
+  return `<div class="hello">Hola, ${esc(first(S.user.nombre))} 👋</div>
+  <a href="#/cumples" style="text-decoration:none"><div class="card hero">${cum}</div></a>
+  <div class="card"><div class="row sp"><h3>📢 Avisos</h3>${canW('avisos') ? `<button class="btn sm amb" data-act="add" data-col="avisos">＋ Aviso</button>` : ''}</div>
+    ${av.length ? av.map(a => `<div style="padding:8px 0;border-top:1px solid var(--linea)"><div>${esc(a.texto).replace(/\n/g, '<br>')}</div><div class="row sp"><span class="sub">${esc(a.por || '')} · ${fdate(a.fecha || iso(new Date(a.creado || Date.now())))}</span>${canDel('avisos', a) ? `<button class="btn sm dng" data-act="delAviso" data-id="${a.id}">Quitar</button>` : ''}</div></div>`).join('') : '<div class="sub">No hay avisos por ahora.</div>'}</div>
+  ${S.cal && S.cal.length ? `<div class="card"><h3>🗓️ Próximas actividades</h3>${S.cal.slice(0, 5).map(x => `<div class="row sp" style="padding:4px 0"><span>${esc(x.actividad)}</span><span class="sub">${fdate(x.fecha)}</span></div>`).join('')}</div>` : ''}
+  ${ev ? `<a href="#/planeacion" style="text-decoration:none;color:inherit" data-act="goPlan" data-v="eventos"><div class="card"><h3>📅 Próximo evento</h3><b>${esc(ev.titulo)}</b><div class="sub">${fdate(ev.fecha)}${ev.hora ? ' · ' + ev.hora : ''}${ev.lugar ? ' · ' + esc(ev.lugar) : ''}</div></div></a>` : ''}
+  ${pr ? `<div class="card"><h3>📋 Programa · ${fdate(pr.fecha)}</h3><div class="sub">${esc(pr.reunion || '')}</div><ul class="lines">${String(pr.orden).split('\n').filter(Boolean).map(l => `<li>${esc(l)}</li>`).join('')}</ul>${sv.length ? `<div class="sub" style="margin-top:8px"><b>Sirven:</b> ${sv.map(v => esc(v.area) + ': ' + esc(v.persona)).join(' · ')}</div>` : ''}</div>` : ''}
+  ${inf ? `<a href="#/informes" style="text-decoration:none;color:inherit"><div class="card"><h3>✔ Última reunión</h3><div class="row sp"><span><b>${Number(inf.asistentes) || 0}</b> asistieron</span><span class="sub">${fdate(inf.fecha)}</span></div>${pend ? `<div class="sub" style="margin-top:6px">📝 ${pend} reporte(s) con pendientes</div>` : ''}</div></a>` : ''}
+  ${low ? `<a href="#/inventario" style="text-decoration:none;color:inherit" data-act="goInv"><div class="card"><h3>🛒 Por comprar</h3><div><b>${low}</b> producto(s) con poco stock</div></div></a>` : ''}
+  <div class="tiles">${MODS.filter(m => m.show()).map(m => `<a href="#/${m.id}" class="tile" style="text-decoration:none;color:inherit"><span class="ic">${m.ic}</span><b>${m.n}</b><span class="sub">${m.d}</span></a>`).join('')}</div>`;
+}
+
+function vCumples() {
+  const f = S.filt.cum || 'Todos';
+  const map = { Adultos: 'Adulto', 'Jóvenes': 'Joven', Adolescentes: 'Adolescente', 'Niños': 'Niño' };
+  let l = bdayList().filter(x => f === 'Todos' || x.tipo === map[f]);
+  l = filterQ(l);
+  return chips('cum', ['Todos', 'Adultos', 'Jóvenes', 'Adolescentes', 'Niños'], f) + search() + (l.length ? l.map(bRow).join('') : empty('No hay cumpleaños para mostrar.<br>Agrega las fechas en <b>Hermanos</b>.'));
+}
+
+function vMiembros() {
+  const l = filterQ(L('miembros')).sort(byName);
+  return addBtn('miembros', 'Agregar hermano(a)') + search() + `<div class="sub" style="margin-bottom:8px">${L('miembros').length} registrados</div>` +
+    (l.length ? l.map(m => `<div class="item"><div class="grow"><b>${esc(m.nombre)}</b><div class="sub">${esc(m.tipo || 'Adulto')}${m.nac ? ' · 🎂 ' + fdate(m.nac) : ''}${m.tel ? ' · ' + esc(m.tel) : ''}</div></div>
+      ${m.tel ? `<a class="btn sm amb" style="text-decoration:none" href="${wa(m.tel, '')}" target="_blank" rel="noopener">WhatsApp</a>` : ''}${editBtn('miembros', m.id)}</div>`).join('') : empty('Aún no hay hermanos registrados.'));
+}
+
+function vNuevos() {
+  const f = S.filt.nu || 'Todos';
+  let l = filterQ(L('nuevos')).filter(n => f === 'Todos' || n.estado === f).sort((a, b) => (b.fecha || '').localeCompare(a.fecha || ''));
+  return addBtn('nuevos', 'Registrar persona nueva') + chips('nu', ['Todos', 'Nuevo', 'Contactado', 'Se integró', 'Ya no viene'], f) + search() +
+    (l.length ? l.map(n => `<div class="item"><div class="grow"><b>${esc(n.nombre)}</b> <span class="badge ${n.estado === 'Se integró' ? '' : 'gris'}">${esc(n.estado || 'Nuevo')}</span>
+    <div class="sub">${fdate(n.fecha)}${n.invitadoPor ? ' · invitó: ' + esc(n.invitadoPor) : ''}</div>${n.nota ? `<div class="sub">${esc(n.nota)}</div>` : ''}</div>
+    ${n.tel ? `<button class="btn sm amb" data-act="wa" data-tel="${esc(n.tel)}" data-kind="nuevo" data-n="${esc(n.nombre)}">Escribir</button>` : ''}${editBtn('nuevos', n.id)}</div>`).join('') : empty('No hay registros todavía.'));
+}
+
+function vNinos() {
+  const t = S.tabs.ninos || 'hoy';
+  const tabs = tabBar('ninos', [['hoy', '🕒 Hoy'], ['reg', '📒 Registro']], t);
+  const ks = L('ninos').sort(byName);
+  if (t === 'reg') { const l = filterQ(ks); return tabs + addBtn('ninos', 'Agregar niño(a)') + search() + (l.length ? l.map(n => `<div class="item"><div class="grow"><b>${esc(n.nombre)}</b><div class="sub">Apoderado: ${esc(n.apoderado)}${n.tel ? ' · ' + esc(n.tel) : ''}${n.nac ? ' · 🎂 ' + fdate(n.nac) : ''}</div></div>${editBtn('ninos', n.id)}</div>`).join('') : empty('Aún no hay niños registrados.')); }
+  const hoy = L('checkins').filter(c => c.fecha === today());
+  const dentro = hoy.filter(c => !c.salida).length;
+  const l = filterQ(ks);
+  return tabs + `<div class="kpis"><div class="card"><div class="num">${dentro}</div><div class="sub">dentro ahora</div></div><div class="card"><div class="num">${hoy.length}</div><div class="sub">vinieron hoy</div></div></div>` + search() +
+    (l.length ? l.map(n => {
+      const c = hoy.find(x => x.ninoId === n.id);
+      const st = !c ? `<button class="btn sm" data-act="cin" data-id="${n.id}">Entrada</button>` : c.salida ? `<span class="badge gris">Ya salió ${esc(c.salida)}</span>` : `<button class="btn sm amb" data-act="cout" data-id="${c.id}">Entregar</button>`;
+      return `<div class="item"><div class="grow"><b>${esc(n.nombre)}</b><div class="sub">${c && !c.salida ? '🟡 Dentro · código <b>' + esc(c.codigo) + '</b>' : esc(n.apoderado)}</div></div>${st}</div>`;
+    }).join('') : empty('Registra a los niños en la pestaña <b>Registro</b>.'));
+}
+
+function vPastoral() {
+  const t = S.tabs.pastoral || 'oracion';
+  const tabs = tabBar('pastoral', [['oracion', '🙏 Oración'], ['salud', '🩺 Salud'], ['visitas', '🏠 Visitas']], t);
+  const note = '<div class="note">🔒 Información reservada: solo la ve el administrador.</div>';
+  if (t === 'oracion') {
+    const f = S.filt.or || 'Orando';
+    const l = filterQ(L('oraciones'), 'persona').filter(o => o.estado === f).sort((a, b) => (b.fecha || '').localeCompare(a.fecha || ''));
+    return tabs + note + addBtn('oraciones', 'Agregar pedido de oración') + chips('or', ['Orando', 'Respondida'], f) + search() +
+      (l.length ? l.map(o => `<div class="card"><b>${esc(o.persona)}</b><div style="margin:4px 0">${esc(o.peticion)}</div><div class="sub">${fdate(o.fecha)}</div>
+      <div class="row" style="margin-top:8px"><button class="btn sm ${o.estado === 'Orando' ? 'amb' : 'ghost'}" data-act="patch" data-col="oraciones" data-id="${o.id}" data-k="estado" data-v="${o.estado === 'Orando' ? 'Respondida' : 'Orando'}">${o.estado === 'Orando' ? '✓ Marcar respondida' : 'Reabrir'}</button>${editBtn('oraciones', o.id)}</div></div>`).join('') : empty('No hay pedidos aquí.'));
+  }
+  if (t === 'salud') {
+    const hide = S.filt.hide !== false;
+    const l = filterQ(L('salud'), 'persona').filter(c => !hide || c.estado !== 'Resuelto').sort((a, b) => (b.fecha || '').localeCompare(a.fecha || ''));
+    return tabs + note + addBtn('salud', 'Reportar un caso') + `<div class="row sp" style="margin-bottom:10px"><span class="sub">${L('salud').filter(c => c.estado !== 'Resuelto').length} casos abiertos</span><button class="chip ${hide ? 'on' : ''}" data-act="togHide">Ocultar resueltos</button></div>` + search('Buscar persona…') +
+      (l.length ? l.map(c => `<div class="card"><div class="row sp"><b>${esc(c.persona)}</b><span class="badge ${c.estado === 'Resuelto' ? 'gris' : 'amb'}">${esc(c.estado)}</span></div>
+      <div style="margin:4px 0">${esc(c.situacion)}</div><div class="sub">${esc(c.lugar || '')} · desde ${fdate(c.fecha)}</div>${c.seguimiento ? `<div class="sub" style="margin-top:4px">📝 ${esc(c.seguimiento)}</div>` : ''}
+      <div class="row" style="margin-top:10px"><button class="btn sm ${c.llamada ? 'on' : 'ghost'}" data-act="tog" data-col="salud" data-id="${c.id}" data-k="llamada">${c.llamada ? '✓' : '○'} Llamada pastoral</button><button class="btn sm ${c.visita ? 'on' : 'ghost'}" data-act="tog" data-col="salud" data-id="${c.id}" data-k="visita">${c.visita ? '✓' : '○'} Visita</button></div>
+      <div class="row" style="margin-top:8px"><button class="btn sm ${c.estado === 'Resuelto' ? 'ghost' : 'amb'}" data-act="patch" data-col="salud" data-id="${c.id}" data-k="estado" data-v="${c.estado === 'Resuelto' ? 'Abierto' : 'Resuelto'}">${c.estado === 'Resuelto' ? 'Reabrir' : 'Marcar resuelto'}</button>${editBtn('salud', c.id)}</div></div>`).join('') : empty('No hay casos para mostrar.'));
+  }
+  const l = filterQ(L('visitas'), 'persona').sort((a, b) => (b.fecha || '').localeCompare(a.fecha || ''));
+  return tabs + note + addBtn('visitas', 'Registrar visita') + search('Buscar persona…') + (l.length ? l.map(v => `<div class="item"><div class="grow"><b>${esc(v.persona)}</b><div class="sub">${fdate(v.fecha)} · ${esc(v.tipo || '')}</div>${v.nota ? `<div class="sub">${esc(v.nota)}</div>` : ''}</div>${editBtn('visitas', v.id)}</div>`).join('') : empty('Aún no hay visitas registradas.'));
+}
+
+function vPlan() {
+  const t = S.tabs.plan || 'programa';
+  const tabs = tabBar('plan', [['programa', '📋 Programa'], ['servicio', '🙌 Servicio'], ['eventos', '📅 Eventos'], ['disc', '📖 Discip.']], t);
+  const up = (c) => L(c).filter(x => x.fecha >= today()).sort((a, b) => a.fecha.localeCompare(b.fecha));
+  const past = (c) => L(c).filter(x => x.fecha < today()).sort((a, b) => b.fecha.localeCompare(a.fecha)).slice(0, 4);
+  if (t === 'programa') {
+    const card = p => `<div class="card"><div class="row sp"><b>${fdate(p.fecha)}</b>${editBtn('programa', p.id)}</div><div class="sub">${esc(p.reunion || '')}</div><ul class="lines">${String(p.orden).split('\n').filter(Boolean).map(x => `<li>${esc(x)}</li>`).join('')}</ul></div>`;
+    return tabs + addBtn('programa', 'Agregar programa') + (up('programa').map(card).join('') || empty('No hay programas próximos.')) + (past('programa').length ? `<div class="sub" style="margin:14px 0 8px">Anteriores</div>` + past('programa').map(card).join('') : '');
+  }
+  if (t === 'servicio') {
+    const groups = {}; up('voluntarios').forEach(v => { const k = v.fecha + '|' + (v.reunion || ''); (groups[k] = groups[k] || []).push(v); });
+    const ks = Object.keys(groups).sort();
+    return tabs + addBtn('voluntarios', 'Asignar servicio') + (ks.length ? ks.map(k => { const [f, r] = k.split('|'); return `<div class="card"><b>${fdate(f)}</b> <span class="sub">${esc(r)}</span>${groups[k].map(v => `<div class="row sp" style="margin-top:8px;border-top:1px solid var(--linea);padding-top:8px"><span><b>${esc(v.area)}</b> · ${esc(v.persona)}</span>${editBtn('voluntarios', v.id)}</div>`).join('')}</div>`; }).join('') : empty('Nadie asignado todavía.'));
+  }
+  if (t === 'eventos') {
+    const card = e => `<div class="item"><div class="av">${parse(e.fecha).getDate()}<small>${MES3[parse(e.fecha).getMonth()]}</small></div><div class="grow"><b>${esc(e.titulo)}</b><div class="sub">${fdate(e.fecha)}${e.hora ? ' · ' + e.hora : ''}${e.lugar ? ' · ' + esc(e.lugar) : ''}</div>${e.detalle ? `<div class="sub">${esc(e.detalle)}</div>` : ''}</div>${editBtn('eventos', e.id)}</div>`;
+    return tabs + addBtn('eventos', 'Agregar evento') + (up('eventos').map(card).join('') || empty('No hay eventos próximos.')) + (past('eventos').length ? `<div class="sub" style="margin:14px 0 8px">Anteriores</div>` + past('eventos').map(card).join('') : '');
+  }
+  const tot = L('miembros').length || 1;
+  return tabs + addBtn('discipulado', 'Agregar ruta') + (L('discipulado').length ? L('discipulado').map(d => { const n = (d.completados || []).length; return `<div class="card"><div class="row sp"><b>${esc(d.curso)}</b>${editBtn('discipulado', d.id)}</div>${d.nota ? `<div class="sub">${esc(d.nota)}</div>` : ''}<div class="bar" style="margin:10px 0 6px"><i style="width:${Math.min(100, n / tot * 100)}%"></i></div><div class="row sp"><span class="sub">${n} de ${L('miembros').length} completaron</span>${canW('discipulado') ? `<button class="btn sm amb" data-act="pick" data-col="discipulado" data-id="${d.id}" data-k="completados" data-t="¿Quiénes completaron?">Marcar</button>` : ''}</div></div>`; }).join('') : empty('Aún no hay rutas de discipulado.'));
+}
+
+function vGrupos() {
+  return addBtn('grupos', 'Agregar grupo') + (L('grupos').length ? L('grupos').map(g => `<div class="card"><div class="row sp"><b>${esc(g.nombre)}</b>${editBtn('grupos', g.id)}</div>
+    <div class="sub">${g.lider ? 'Líder: ' + esc(g.lider) : ''}${g.dia ? ' · ' + esc(g.dia) : ''}${g.hora ? ' ' + g.hora : ''}${g.lugar ? ' · ' + esc(g.lugar) : ''}</div>
+    <div class="row sp" style="margin-top:8px"><span class="sub">${(g.miembros || []).length} personas${(g.miembros || []).length ? ': ' + esc((g.miembros || []).map(i => first(find('miembros', i)?.nombre)).filter(Boolean).slice(0, 5).join(', ')) : ''}</span>${canW('grupos') ? `<button class="btn sm amb" data-act="pick" data-col="grupos" data-id="${g.id}" data-k="miembros" data-t="Personas del grupo">Integrantes</button>` : ''}</div></div>`).join('') : empty('Aún no hay grupos.'));
+}
+
+function vDinero() {
+  const l = L('finanzas').filter(x => Number(x.monto) > 0).sort((a, b) => (b.fecha || '').localeCompare(a.fecha || ''));
+  const mes = today().slice(0, 7); const m = l.filter(x => (x.fecha || '').startsWith(mes));
+  const sum = (arr, t) => arr.filter(x => x.tipo === t).reduce((s, x) => s + (Number(x.monto) || 0), 0);
+  return `<div class="note">🔒 Solo el administrador ve esta sección. Los monitores solo pueden <b>enviar</b> el monto contado; no ven nada de esto.</div>
+  <div class="kpis"><div class="card"><div class="num" style="font-size:1.3rem">${money(sum(m, 'Diezmos'))}</div><div class="sub">diezmos este mes</div></div><div class="card"><div class="num" style="font-size:1.3rem">${money(sum(m, 'Ofrendas'))}</div><div class="sub">ofrendas este mes</div></div></div>` +
+    addBtn('finanzas', 'Registrar monto') + (l.length ? l.map(x => `<div class="item"><div class="grow"><b>${fdate(x.fecha)}</b> <span class="sub">${esc(x.reunion || '')}</span><div><b>${esc(x.tipo || 'Ofrendas')} ${money(x.monto)}</b></div>${x.por ? `<div class="sub">Contó: ${esc(x.por)}</div>` : ''}${x.nota ? `<div class="sub">${esc(x.nota)}</div>` : ''}</div>${editBtn('finanzas', x.id)}</div>`).join('') : empty('Sin registros todavía.'));
+}
+
+function vReportes() {
+  const r = S.rep = S.rep || { d: addDays(today(), -30), h: today() };
+  const inf = L('informes').filter(a => a.fecha >= r.d && a.fecha <= r.h).sort((a, b) => a.fecha.localeCompare(b.fecha));
+  const num = x => Number(x) || 0;
+  const tot = inf.reduce((s, a) => s + num(a.asistentes), 0);
+  const max = Math.max(1, ...inf.map(a => num(a.asistentes)));
+  const nu = L('nuevos').filter(n => n.fecha >= r.d && n.fecha <= r.h);
+  const pend = L('informes').filter(i => (i.comprar || i.pendiente) && !i.atendido).length;
+  let h = `<div class="card"><div class="row"><div class="fld grow" style="margin:0"><label>Desde</label><input type="date" id="r_d" data-in="rd" value="${r.d}"></div><div class="fld grow" style="margin:0"><label>Hasta</label><input type="date" id="r_h" data-in="rh" value="${r.h}"></div></div></div>
+  <div class="kpis"><div class="card"><div class="num">${inf.length}</div><div class="sub">reportes de reunión</div></div><div class="card"><div class="num">${inf.length ? Math.round(tot / inf.length) : 0}</div><div class="sub">promedio de asistentes</div></div>
+  <div class="card"><div class="num">${inf.reduce((s, a) => s + num(a.nuevos), 0) + nu.length}</div><div class="sub">personas nuevas</div></div><div class="card"><div class="num">${nu.filter(n => n.estado === 'Se integró').length}</div><div class="sub">se integraron</div></div></div>`;
+  h += `<div class="card"><h3>Asistentes por reunión</h3>${inf.length ? inf.map(a => `<div style="margin-bottom:10px"><div class="row sp"><span class="sub">${fdate(a.fecha)} · ${esc(a.reunion || '')}</span><b>${num(a.asistentes)}</b></div><div class="bar"><i style="width:${num(a.asistentes) / max * 100}%"></i></div></div>`).join('') : '<div class="sub">No hay reportes en este rango.</div>'}</div>`;
+  if (inf.length) h += `<div class="card"><h3>⏱ Puntualidad</h3><div class="row sp"><span>Reuniones que empezaron a la hora</span><b>${inf.filter(a => a.puntual !== false).length} de ${inf.length}</b></div></div>`;
+  if (pend) h += `<a href="#/informes" style="text-decoration:none;color:inherit"><div class="card"><h3>📝 Pendientes de los monitores</h3><div><b>${pend}</b> reporte(s) con cosas por comprar o arreglar</div></div></a>`;
+  if (isPast()) {
+    const sa = L('salud'); h += `<div class="card"><h3>🩺 Cuidado pastoral</h3><div class="row sp"><span>Casos abiertos</span><b>${sa.filter(c => c.estado !== 'Resuelto').length}</b></div><div class="row sp"><span>Casos resueltos</span><b>${sa.filter(c => c.estado === 'Resuelto').length}</b></div><div class="row sp"><span>Oraciones respondidas</span><b>${L('oraciones').filter(c => c.estado === 'Respondida').length}</b></div><div class="row sp"><span>Visitas en el rango</span><b>${L('visitas').filter(v => v.fecha >= r.d && v.fecha <= r.h).length}</b></div></div>`;
+  }
+  const ck = L('checkins').filter(c => c.fecha >= r.d && c.fecha <= r.h); const dias = new Set(ck.map(c => c.fecha)).size;
+  h += `<div class="card"><h3>🧒 Niños</h3><div class="row sp"><span>Reuniones con check-in</span><b>${dias}</b></div><div class="row sp"><span>Promedio por reunión</span><b>${dias ? Math.round(ck.length / dias) : 0}</b></div></div>`;
+  if (isAdmin()) {
+    const f = L('finanzas').filter(x => x.fecha >= r.d && x.fecha <= r.h); const s = t => f.filter(x => x.tipo === t).reduce((a, x) => a + (Number(x.monto) || 0), 0);
+    h += `<div class="card"><h3>💰 Ofrendas y diezmos</h3><div class="row sp"><span>Diezmos</span><b>${money(s('Diezmos'))}</b></div><div class="row sp"><span>Ofrendas</span><b>${money(s('Ofrendas'))}</b></div><div class="row sp"><span><b>Total</b></span><b>${money(s('Diezmos') + s('Ofrendas'))}</b></div></div>`;
+  }
+  return h;
+}
+
+function vEquipo() {
+  const l = L('users').sort(byName);
+  return `<div class="note">Aquí creas los accesos. Cada persona entra con su <b>usuario</b> y <b>contraseña</b> (sin correo).</div>
+  <button class="btn full" style="margin-bottom:12px" data-act="newUser">＋ Crear acceso</button>` +
+    l.map(u => `<div class="item"><div class="grow"><b>${esc(u.nombre)}</b> ${u.activo === false ? '<span class="badge gris">Desactivado</span>' : ''}<div class="sub">usuario: ${esc(u.usuario)} · ${esc(ROLES[u.rol] || u.rol)}</div></div>
+    ${u.id !== S.user.uid && u.id !== S.user.id ? `<button class="btn sm ghost" data-act="editUser" data-id="${u.id}">Editar</button>` : '<span class="badge">Tú</span>'}</div>`).join('');
+}
+
+const lowStock = () => L('inventario').filter(x => x.tipo !== 'Duradero' && (Number(x.cantidad) || 0) <= (Number(x.minimo) || 0));
+const nfmt = n => String(Math.round((Number(n) || 0) * 100) / 100);
+
+function vInformes() {
+  const me = myId(); const isP = isPast();
+  const f = S.filt.inf || 'Todos';
+  let l = L('informes').filter(i => isP || i.uid === me).sort((a, b) => (b.fecha || '').localeCompare(a.fecha || ''));
+  if (isP && f === 'Con pendientes') l = l.filter(i => (i.comprar || i.pendiente) && !i.atendido);
+  const txt = (ic, t) => t ? `<div style="margin-top:6px"><span class="sub">${ic}</span> ${esc(t).replace(/\n/g, '<br>')}</div>` : '';
+  return `<div class="note">${isP ? 'Aquí llegan los reportes que suben los monitores después de cada reunión.' : 'Sube tu reporte al terminar la reunión o al día siguiente. Solo tú y el administrador lo ven.'}</div>` +
+    addBtn('informes', 'Nuevo reporte de la reunión') + (isP ? chips('inf', ['Todos', 'Con pendientes'], f) : '') +
+    (l.length ? l.map(i => `<div class="card"><div class="row sp"><b>${fdate(i.fecha)}</b><span class="sub">${esc(i.reunion || '')}</span></div>
+      <div class="sub">Reporte de ${esc(i.por || '')}</div>
+      <div class="row" style="margin:10px 0 4px"><span class="num">${Number(i.asistentes) || 0}</span><span class="sub">asistieron${Number(i.nuevos) ? ' · ' + Number(i.nuevos) + ' nuevos' : ''}</span></div>
+      <div style="margin-top:6px"><span class="badge ${i.puntual === false ? 'amb' : ''}">${i.puntual === false ? '⏱ Empezó tarde' + (i.horaInicio ? ' (' + esc(i.horaInicio) + ')' : '') : '⏱ A la hora'}</span> <span class="badge ${i.ordenado === false ? 'amb' : ''}">${i.ordenado === false ? '⚠ No quedó ordenado' : '✓ Ordenado y limpio'}</span> ${i.atendido ? '<span class="badge gris">Atendido</span>' : ''}</div>
+      ${txt('🛒 Falta comprar:', i.comprar)}${txt('🔧 Pendiente:', i.pendiente)}${txt('💛 Cuidar:', i.cuidar)}${txt('📝', i.nota)}
+      <div class="row" style="margin-top:10px">${(i.comprar || i.pendiente) && isAdmin() ? `<button class="btn sm ${i.atendido ? 'ghost' : 'amb'}" data-act="tog" data-col="informes" data-id="${i.id}" data-k="atendido">${i.atendido ? 'Reabrir' : '✓ Marcar atendido'}</button>` : ''}${i.uid === me || isAdmin() ? editBtn('informes', i.id, 'Corregir') : ''}</div></div>`).join('') : empty(isP ? 'Aún no hay reportes.' : 'Todavía no has subido ningún reporte.'));
+}
+
+function vInventario() {
+  const t = S.tabs.inv || 'lista';
+  const tabs = tabBar('inv', [['lista', '📦 Inventario'], ['compras', '🛒 Por comprar'], ['bajas', '🗑 Bajas']], t);
+  if (t === 'compras') {
+    const l = lowStock().sort(byName);
+    const msg = 'Lista de compras ' + CONFIG.iglesia + ':\n' + l.map(x => '• ' + x.nombre + ' (hay ' + nfmt(x.cantidad) + ', mínimo ' + nfmt(x.minimo) + ')').join('\n');
+    return tabs + (l.length ? `<a class="btn full" style="display:block;text-align:center;text-decoration:none;margin-bottom:12px" href="https://wa.me/?text=${encodeURIComponent(msg)}" target="_blank" rel="noopener">Enviar lista por WhatsApp</a>` + l.map(x => `<div class="item"><div class="grow"><b>${esc(x.nombre)}</b><div class="sub">${esc(x.categoria || '')} · hay ${nfmt(x.cantidad)} · mínimo ${nfmt(x.minimo)}</div></div><span class="badge amb">${(Number(x.cantidad) || 0) <= 0 ? 'Se acabó' : 'Poco'}</span></div>`).join('') : empty('Todo en orden. No hay nada por comprar. 🙌'));
+  }
+  if (t === 'bajas') {
+    const l = L('bajas').sort((a, b) => (b.fecha || '').localeCompare(a.fecha || '')).slice(0, 30);
+    return tabs + (l.length ? l.map(b => `<div class="item"><div class="grow"><b>${esc(b.nombre)}</b> × ${nfmt(b.cantidad)}<div class="sub">${fdate(b.fecha)} · ${esc(b.motivo || '')}${b.por ? ' · ' + esc(b.por) : ''}</div></div></div>`).join('') : empty('Aún no hay bajas registradas.'));
+  }
+  const cat = S.filt.cat || 'Todas';
+  const l = filterQ(L('inventario')).filter(x => cat === 'Todas' || x.categoria === cat).sort(byName);
+  return tabs + addBtn('inventario', 'Agregar producto') + chips('cat', ['Todas', ...CATS], cat) + search('Buscar producto…') +
+    (l.length ? l.map(x => {
+      const low = x.tipo !== 'Duradero' && (Number(x.cantidad) || 0) <= (Number(x.minimo) || 0);
+      return `<div class="item"><div class="grow"><b>${esc(x.nombre)}</b> ${low ? '<span class="badge amb">Por comprar</span>' : ''}<div class="sub">${esc(x.categoria || '')} · ${esc(x.tipo || '')}</div>
+      <div class="row" style="margin-top:8px"><button class="btn sm ghost" data-act="inv" data-id="${x.id}" data-d="-1" style="min-width:44px;font-size:1.1rem">−</button><span class="num" style="min-width:48px;text-align:center;font-size:1.4rem">${nfmt(x.cantidad)}</span><button class="btn sm" data-act="inv" data-id="${x.id}" data-d="1" style="min-width:44px;font-size:1.1rem">＋</button>
+      ${x.tipo === 'Duradero' ? `<button class="btn sm dng" data-act="baja" data-id="${x.id}">Dar de baja</button>` : ''}${editBtn('inventario', x.id)}</div></div></div>`;
+    }).join('') : empty('Aún no hay productos. Agrega el primero.'));
+}
+
+function vIdentidad() {
+  const I = CONFIG.identidad;
+  const box = (t, body, open) => `<details class="det" ${open ? 'open' : ''}><summary>${t}</summary><div class="detb">${body}</div></details>`;
+  return `<div class="card hero" style="text-align:center"><div class="sub" style="color:#d6e6ee">Nuestro lema</div><div style="font-size:1.3rem;font-weight:800;margin-top:4px">${esc(CONFIG.lema)}</div></div>` +
+    (CONFIG.dipticoUrl ? `<a class="btn amb full" style="display:block;text-align:center;text-decoration:none;margin-bottom:12px" href="${esc(CONFIG.dipticoUrl)}" target="_blank" rel="noopener">📄 Ver díptico completo (PDF)</a>` : '') +
+    box('🏠 Somos', I.somos.map(p => `<p>${esc(p)}</p>`).join('') + `<p><b>${esc(I.cierre)}</b></p>`, true) +
+    box('💎 Valoramos', I.valores.map((v, i) => `<p><b>${i + 1}. ${esc(v[0])}</b><br>${esc(v[1])}</p>`).join('')) +
+    box('📖 En qué creemos', `<ol class="lines" style="font-size:.95rem">${I.creemos.map(c => `<li>${esc(c)}</li>`).join('')}</ol>`) +
+    box('🧭 Tu camino empieza aquí', I.camino.map((c, i) => `<p><b>0${i + 1} · ${esc(c[0])}</b><br>${esc(c[1])}</p>`).join(''));
+}
+
+function vOfrenda() {
+  const o = S.ofr = S.ofr || { fecha: today(), reunion: CONFIG.reuniones[0], tipo: 'Ofrendas', monto: '' };
+  const opt = (arr, cur) => arr.map(x => `<option ${x === cur ? 'selected' : ''}>${esc(x)}</option>`).join('');
+  return `<div class="note">Escribe <b>solo el monto que contaste</b>. Aquí no se ve el total ni lo de otras reuniones. Si te equivocas, avisa al administrador.</div>
+  <div class="card"><div class="fld"><label>Fecha</label><input type="date" id="o_f" data-in="of" value="${o.fecha}"></div>
+  <div class="fld"><label>Reunión</label><select id="o_r" data-in="or">${opt(CONFIG.reuniones, o.reunion)}</select></div>
+  <div class="fld"><label>Tipo</label><select id="o_t" data-in="ot">${opt(['Ofrendas', 'Diezmos'], o.tipo)}</select></div>
+  <div class="fld"><label>Monto contado (S/)</label><input id="o_m" data-in="om" type="number" inputmode="decimal" step="0.01" min="0" value="${esc(o.monto)}" placeholder="0.00" style="font-size:1.4rem;font-weight:700"></div>
+  <button class="btn full" data-act="saveOfr">Guardar monto</button></div>` +
+    (S.ofrLast ? `<div class="card"><b>✓ Enviado</b><div class="sub">${esc(S.ofrLast)}</div></div>` : '');
+}
+
+const MODS = [
+  { id: 'cumples', n: 'Cumpleaños', ic: '🎂', d: 'Quién cumple años', show: () => true, v: vCumples },
+  { id: 'nuevos', n: 'Personas nuevas', ic: '👋', d: 'Registro de visitas', show: isStaff, v: vNuevos },
+  { id: 'ninos', n: 'Niños', ic: '🧒', d: 'Entrada y salida', show: () => true, v: vNinos },
+  { id: 'pastoral', n: 'Cuidado pastoral', ic: '🙏', d: 'Oración, salud y visitas', show: isPast, v: vPastoral },
+  { id: 'identidad', n: 'Quiénes somos', ic: '🧭', d: 'Quiénes somos y qué creemos', show: () => true, v: vIdentidad },
+  { id: 'planeacion', n: 'Planeación', ic: '🗓️', d: 'Programa, servicio y eventos', show: () => true, v: vPlan },
+  { id: 'miembros', n: 'Hermanos', ic: '📒', d: 'Directorio', show: isStaff, v: vMiembros },
+  { id: 'grupos', n: 'Grupos pequeños', ic: '🔗', d: 'Líderes e integrantes', show: isStaff, v: vGrupos },
+  { id: 'informes', n: 'Reporte de reunión', ic: '📝', d: 'Cómo nos fue y qué falta', show: () => isPast() || S.user?.rol === 'monitor', v: vInformes },
+  { id: 'inventario', n: 'Inventario', ic: '📦', d: 'Qué hay y qué falta comprar', show: () => isPast() || S.user?.rol === 'monitor', v: vInventario },
+  { id: 'dinero', n: 'Ofrendas y diezmos', ic: '💰', d: 'Solo administrador', show: isAdmin, v: vDinero },
+  { id: 'reportes', n: 'Reportes', ic: '📊', d: 'Asistencia y crecimiento', show: isPast, v: vReportes },
+  { id: 'equipo', n: 'Equipo y accesos', ic: '🔑', d: 'Usuarios y roles', show: isAdmin, v: vEquipo }
+];
+
+/* ============================================================
+   RENDER + RUTAS
+   ============================================================ */
+const route = () => location.hash.replace(/^#\/?/, '') || 'home';
+let rq = 0;
+function render() { cancelAnimationFrame(rq); rq = requestAnimationFrame(doRender); }
+function doRender() {
+  if (S.user && !S.hojaInit) { S.hojaInit = true; hojaVaciar(); hojaCargar(); }
+  const a = document.activeElement; const keep = a && a.id && a.closest('#app') ? { id: a.id, s: a.selectionStart, e: a.selectionEnd } : null;
+  const app = $('#app');
+  if (!S.user) app.innerHTML = vLogin();
+  else {
+    const r = route(); const m = MODS.find(x => x.id === r);
+    const ini = esc(first(S.user.nombre));
+    const head = (!m || r === 'home')
+      ? `<div class="top"><div class="brand">${logo()}<div><b>${esc(CONFIG.iglesia.toUpperCase())}</b><small>${esc(CONFIG.lema)}</small></div></div><button class="usr" data-act="menu">${ini} ▾</button></div>`
+      : `<div class="top"><button class="back" data-act="home">← Inicio</button><b class="ttl">${m.ic} ${m.n}</b><button class="usr" data-act="menu">${ini}</button></div>`;
+    const body = (!m || r === 'home') ? vHome() : (m.show() ? m.v() : vHome());
+    app.innerHTML = (DEMO ? '<div class="demo">🧪 Modo prueba · datos solo en este celular</div>' : '') + head + `<main>${body}</main>`;
+  }
+  if (keep) { const el = document.getElementById(keep.id); if (el) { el.focus(); try { el.setSelectionRange(keep.s, keep.e); } catch { } } }
+}
+addEventListener('hashchange', () => { S.q = ''; render(); scrollTo(0, 0); });
+
+/* ============================================================
+   ACCIONES (clics)
+   ============================================================ */
+const msgs = {
+  bday: n => `¡Feliz cumpleaños, ${first(n)}! 🎉 De parte de la familia de ${CONFIG.iglesia} le deseamos un día muy bendecido. Que Dios le siga guiando y cuidando durante este nuevo año de vida.`,
+  miss: n => `Hola ${first(n)}, ¿cómo está? Lo(a) hemos extrañado en la iglesia. Queríamos saber cómo se encuentra y si podemos orar por algo. Un abrazo de parte de la familia de ${CONFIG.iglesia}.`,
+  nuevo: n => `Hola ${first(n)}, un gusto saludarle. Gracias por visitarnos en ${CONFIG.iglesia}. Nos alegró mucho conocerle. Las puertas están abiertas para cuando desee volver.`
+};
+const ACT = {
+  closeModal, home: () => { location.hash = '#/home'; },
+  goPlan: d => { S.tabs.plan = d.v; },
+  menu() {
+    openModal(`<h2>${esc(S.user.nombre)}</h2><div class="sub" style="margin-bottom:14px">${esc(ROLES[S.user.rol])}</div>
+    <button class="btn ghost full" style="margin-bottom:8px" data-act="chPass">Cambiar mi contraseña</button>
+    <div class="note" style="margin-top:8px">📱 Para tenerla como app: en Chrome toca <b>⋮</b> → <b>Agregar a pantalla de inicio</b>.</div>
+    ${DEMO ? `<button class="btn dng full" style="margin-bottom:8px" data-act="resetDemo">Reiniciar datos de prueba</button>` : ''}
+    <button class="btn full" data-act="logout">Cerrar sesión</button><button class="btn ghost full" style="margin-top:8px" data-act="closeModal">Cerrar</button>`);
+  },
+  async logout() { closeModal(); if (DEMO) { localStorage.removeItem('xg_sess'); S.user = null; location.hash = ''; render(); } else await FB.a.signOut(FB.auth); location.hash = ''; },
+  resetDemo() { localStorage.removeItem('xg_demo'); D.col = seed(); demoSave(); closeModal(); toast('Datos de prueba reiniciados'); render(); },
+  demoIn(d) { const u = L('users').find(x => x.usuario === d.u); S.user = { ...u }; localStorage.setItem('xg_sess', u.id); location.hash = '#/home'; render(); },
+  toSetup() { S.setupView = true; S.err = ''; render(); }, toLogin() { S.setupView = false; S.err = ''; render(); },
+  async login() {
+    const u = $('#l_u').value.trim(), p = $('#l_p').value; if (!u || !p) { S.err = 'Escribe tu usuario y contraseña.'; return render(); }
+    S.err = '';
+    if (DEMO) { const x = L('users').find(z => norm(z.usuario) === norm(u) && z.pass === p && z.activo !== false); if (!x) { S.err = 'Usuario o contraseña incorrectos.'; return render(); } return ACT.demoIn({ u: x.usuario }); }
+    try { await FB.a.signInWithEmailAndPassword(FB.auth, mailOf(u), p); }
+    catch (e) { S.err = ['auth/invalid-credential', 'auth/wrong-password', 'auth/user-not-found', 'auth/invalid-email'].includes(e.code) ? 'Usuario o contraseña incorrectos.' : 'No se pudo entrar. Revisa tu internet.'; render(); }
+  },
+  async doSetup() {
+    const n = $('#s_n').value.trim(), u = $('#s_u').value.trim(), p = $('#s_p').value;
+    if (!n || !u || p.length < 6) { S.err = 'Completa todo. La contraseña debe tener al menos 6 caracteres.'; return render(); }
+    try {
+      S.settingUp = true;
+      const cred = await FB.a.createUserWithEmailAndPassword(FB.auth, mailOf(u), p);
+      const b = FB.fs.writeBatch(FB.db);
+      b.set(FB.fs.doc(FB.db, 'users', cred.user.uid), { nombre: n, usuario: norm(u), rol: 'admin', activo: true, creado: Date.now() });
+      b.set(FB.fs.doc(FB.db, 'config', 'setup'), { ok: true, uid: cred.user.uid, creado: Date.now() });
+      await b.commit(); S.settingUp = false; S.needSetup = false; S.setupView = false; await startSession(cred.user);
+    } catch (e) { S.settingUp = false; console.error(e); S.err = e.code === 'auth/email-already-in-use' ? 'Ese usuario ya existe.' : 'No se pudo crear. ¿Ya publicaste las reglas de Firestore? (' + (e.code || e.message) + ')'; render(); }
+  },
+  setf(d) { S.filt[d.k] = d.v; render(); },
+  tab(d) { S.tabs[d.m] = d.v; S.q = ''; render(); },
+  togHide() { S.filt.hide = S.filt.hide === false ? true : false; render(); },
+  add(d) { openForm(d.col, null, d.pre ? JSON.parse(d.pre) : {}); },
+  edit(d) { openForm(d.col, d.id); },
+  async saveForm() {
+    const { col, id } = S.form; const sc = SCHEMA[col]; const o = {};
+    for (const f of sc.f) {
+      const el = $('#f_' + f.k); o[f.k] = f.t === 'check' ? el.checked : f.t === 'number' ? (parseFloat(el.value) || 0) : el.value.trim();
+      if (f.req && !o[f.k]) { toast('Falta: ' + f.l); el.focus(); return; }
+    }
+    if (col === 'avisos' && !id) o.fecha = today();
+    if (col === 'informes' && !id) o.uid = myId();
+    const prev = id ? { ...find(col, id) } : null;
+    try { let rid = id; if (id) await D.put(col, id, o); else rid = await D.add(col, o); if (col === 'informes') await afterInforme(rid, { ...(prev || {}), ...o }, prev); closeModal(); toast('Guardado ✓'); } catch (e) { console.error(e); toast('No se pudo guardar'); }
+  },
+  async delForm() { const { col, id } = S.form; if (!confirm('¿Eliminar este registro?')) return; try { await D.del(col, id); closeModal(); toast('Eliminado'); } catch { toast('No se pudo eliminar'); } },
+  goInv() { S.tabs.inv = 'compras'; },
+  async inv(d) { const x = find('inventario', d.id); const n = Math.max(0, Math.round(((Number(x.cantidad) || 0) + Number(d.d)) * 100) / 100); await D.put('inventario', d.id, { cantidad: n }); },
+  baja(d) {
+    const x = find('inventario', d.id); S.baja = d.id;
+    openModal(`<h2>Dar de baja · ${esc(x.nombre)}</h2><div class="sub" style="margin-bottom:12px">Hay ${nfmt(x.cantidad)}. Esto no lo borra: queda anotado en Bajas.</div>
+    <div class="fld"><label>¿Cuántos?</label><input id="b_n" type="number" inputmode="decimal" value="1" min="0"></div>
+    <div class="fld"><label>Motivo</label><select id="b_m"><option>Malogrado</option><option>Perdido</option><option>Otro</option></select></div>
+    <div class="acts"><button class="btn ghost" data-act="closeModal">Cancelar</button><button class="btn" data-act="saveBaja">Guardar</button></div>`);
+  },
+  async saveBaja() {
+    const x = find('inventario', S.baja); const n = parseFloat($('#b_n').value) || 0; if (n <= 0) return toast('Escribe cuántos');
+    await D.add('bajas', { itemId: x.id, nombre: x.nombre, cantidad: n, motivo: $('#b_m').value, fecha: today() });
+    await D.put('inventario', x.id, { cantidad: Math.max(0, (Number(x.cantidad) || 0) - n) }); closeModal(); toast('Baja registrada');
+  },
+  async saveOfr() {
+    const o = S.ofr; const m = parseFloat(o.monto);
+    if (!o.fecha || !(m > 0)) return toast('Escribe el monto');
+    if (!confirm('¿Confirmas que el monto es ' + money(m) + ' (' + o.tipo + ')?')) return;
+    try {
+      await D.add('finanzas', { fecha: o.fecha, reunion: o.reunion, tipo: o.tipo, monto: m });
+      S.ofrLast = o.tipo + ' ' + money(m) + ' · ' + fdate(o.fecha) + ' · enviado a las ' + new Date().toTimeString().slice(0, 5);
+      o.monto = ''; toast('Monto enviado ✓'); render();
+    } catch (e) { console.error(e); toast('No se pudo enviar. Revisa tu internet.'); }
+  },
+  async delAviso(d) { if (confirm('¿Quitar este aviso?')) await D.del('avisos', d.id); },
+  async patch(d) { await D.put(d.col, d.id, { [d.k]: d.v }); },
+  async tog(d) { const it = find(d.col, d.id); await D.put(d.col, d.id, { [d.k]: !it[d.k] }); },
+  wa(d) { window.open(wa(d.tel, msgs[d.kind](d.n)), '_blank', 'noopener'); },
+  async cin(d) { const n = find('ninos', d.id); await D.add('checkins', { ninoId: n.id, nombre: n.nombre, fecha: today(), entrada: new Date().toTimeString().slice(0, 5), salida: '', codigo: String(Math.floor(1000 + Math.random() * 9000)) }); toast('Entrada registrada'); },
+  async cout(d) { const c = find('checkins', d.id); if (!confirm('¿Entregar a ' + c.nombre + '?\nCódigo del apoderado: ' + c.codigo)) return; await D.put('checkins', d.id, { salida: new Date().toTimeString().slice(0, 5) }); toast('Entregado ✓'); },
+  pick(d) {
+    const cur = new Set(find(d.col, d.id)[d.k] || []); S.pick = { ...d, sel: cur };
+    openModal(`<h2>${esc(d.t)}</h2><input id="pq" data-pin placeholder="Buscar…" autocomplete="off" style="margin-bottom:8px"><div id="pl"></div><div class="acts" style="margin-top:12px"><button class="btn ghost" data-act="closeModal">Cancelar</button><button class="btn" data-act="savePick">Guardar</button></div>`);
+    drawPick();
+  },
+  togPick(d) { const s = S.pick.sel; s.has(d.id) ? s.delete(d.id) : s.add(d.id); drawPick(); },
+  async savePick() { const p = S.pick; await D.put(p.col, p.id, { [p.k]: [...p.sel] }); closeModal(); toast('Guardado ✓'); },
+  chPass() {
+    openModal(`<h2>Cambiar contraseña</h2><div class="fld"><label>Nueva contraseña (mínimo 6)</label><input id="np" type="password"></div><div class="acts"><button class="btn ghost" data-act="closeModal">Cancelar</button><button class="btn" data-act="savePass">Guardar</button></div>`);
+  },
+  async savePass() {
+    const p = $('#np').value; if (p.length < 6) return toast('Mínimo 6 caracteres');
+    try { if (DEMO) await D.put('users', S.user.id, { pass: p }); else await FB.a.updatePassword(FB.auth.currentUser, p); closeModal(); toast('Contraseña cambiada ✓'); }
+    catch (e) { toast(e.code === 'auth/requires-recent-login' ? 'Cierra sesión, vuelve a entrar e intenta de nuevo' : 'No se pudo cambiar'); }
+  },
+  newUser() {
+    openModal(`<h2>Crear acceso</h2><div class="fld"><label>Nombre</label><input id="u_n"></div><div class="fld"><label>Usuario (sin espacios)</label><input id="u_u" autocapitalize="none"></div>
+    <div class="fld"><label>Contraseña (mínimo 6)</label><input id="u_p"></div><div class="fld"><label>Rol</label><select id="u_r">${Object.entries(ROLES).map(([k, v]) => `<option value="${k}" ${k === 'servidor' ? 'selected' : ''}>${v}</option>`).join('')}</select></div>
+    <div class="note"><b>Servidor</b>: nuevos, programa, hermanos, grupos. <b>Monitor</b>: niños, reporte de reunión (con diezmos y ofrendas contados), inventario. <b>Administrador</b>: todo, incluido cuidado pastoral y dinero.</div>
+    <div class="acts"><button class="btn ghost" data-act="closeModal">Cancelar</button><button class="btn" data-act="saveUser">Crear</button></div>`);
+  },
+  async saveUser() {
+    const n = $('#u_n').value.trim(), u = norm($('#u_u').value.trim()).replace(/[^a-z0-9._-]/g, ''), p = $('#u_p').value, r = $('#u_r').value;
+    if (!n || !u || p.length < 6) return toast('Completa todo (contraseña mínimo 6)');
+    if (L('users').some(x => x.usuario === u)) return toast('Ese usuario ya existe');
+    try {
+      if (DEMO) await D.add('users', { nombre: n, usuario: u, pass: p, rol: r, activo: true });
+      else {
+        const sec = FB.appMod.initializeApp(CONFIG.firebase, 'sec' + Date.now()); const sa = FB.a.getAuth(sec);
+        const cred = await FB.a.createUserWithEmailAndPassword(sa, mailOf(u), p); await FB.a.signOut(sa);
+        await FB.fs.setDoc(FB.fs.doc(FB.db, 'users', cred.user.uid), { nombre: n, usuario: u, rol: r, activo: true, creado: Date.now() });
+      }
+      closeModal(); toast('Acceso creado ✓');
+    } catch (e) { console.error(e); toast(e.code === 'auth/email-already-in-use' ? 'Ese usuario ya existe' : 'No se pudo crear'); }
+  },
+  editUser(d) {
+    const u = find('users', d.id); S.eu = d.id;
+    openModal(`<h2>${esc(u.nombre)}</h2><div class="sub" style="margin-bottom:12px">usuario: ${esc(u.usuario)}</div><div class="fld"><label>Rol</label><select id="e_r">${Object.entries(ROLES).map(([k, v]) => `<option value="${k}" ${k === u.rol ? 'selected' : ''}>${v}</option>`).join('')}</select></div>
+    <label class="chk"><input type="checkbox" id="e_a" ${u.activo !== false ? 'checked' : ''}> Acceso activo</label>
+    <div class="acts"><button class="btn ghost" data-act="closeModal">Cancelar</button><button class="btn" data-act="saveEU">Guardar</button></div>
+    <div class="sub" style="margin-top:12px">Si alguien olvidó su contraseña: desactiva este acceso y crea uno nuevo con otro usuario.</div>`);
+  },
+  async saveEU() { await D.put('users', S.eu, { rol: $('#e_r').value, activo: $('#e_a').checked }); closeModal(); toast('Guardado ✓'); }
+};
+function drawPick() {
+  const p = S.pick; if (!p) return; const q = norm($('#pq')?.value);
+  const l = L('miembros').sort(byName).filter(m => !q || norm(m.nombre).includes(q));
+  $('#pl').innerHTML = l.length ? l.map(m => `<div class="pickrow" data-act="togPick" data-id="${m.id}"><div class="tog ${p.sel.has(m.id) ? 'on' : ''}">${p.sel.has(m.id) ? '✓' : ''}</div><b>${esc(m.nombre)}</b></div>`).join('') : '<div class="empty">Primero agrega hermanos.</div>';
+}
+
+document.addEventListener('click', e => {
+  const t = e.target.closest('[data-act]'); if (!t) return;
+  const f = ACT[t.dataset.act]; if (f) { if (t.tagName === 'A' && t.dataset.act === 'goPlan') { ACT.goPlan(t.dataset); return; } f(t.dataset, t, e); }
+});
+document.addEventListener('input', e => {
+  const t = e.target;
+  if (t.dataset.pin !== undefined) return drawPick();
+  const k = t.dataset.in; if (!k) return;
+  if (k === 'q') S.q = t.value;
+  else if (k === 'rd') { if (!t.value) return; S.rep.d = t.value; }
+  else if (k === 'rh') { if (!t.value) return; S.rep.h = t.value; }
+  else if (k === 'of') S.ofr.fecha = t.value;
+  else if (k === 'or') S.ofr.reunion = t.value;
+  else if (k === 'ot') S.ofr.tipo = t.value;
+  else if (k === 'om') S.ofr.monto = t.value;
+  render();
+});
+document.addEventListener('keydown', e => { if (e.key === 'Enter' && (e.target.id === 'l_u' || e.target.id === 'l_p')) ACT.login(); });
+
+/* ============================================================
+   ARRANQUE
+   ============================================================ */
+(async function boot() {
+  if (DEMO) {
+    D.col = JSON.parse(localStorage.getItem('xg_demo') || 'null') || seed(); demoSave();
+    const sid = localStorage.getItem('xg_sess'); const u = sid && L('users').find(x => x.id === sid);
+    if (u) S.user = { ...u };
+    render();
+  } else {
+    render();
+    try { await fbInit(); } catch (e) { console.error(e); S.err = 'No se pudo cargar Firebase. Revisa los datos en CONFIG.'; render(); }
+  }
+})();
+</script>
+</body>
+</html>
